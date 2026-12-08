@@ -77,13 +77,13 @@ def get_default_metadata_model():
             "time_sec": None
         },
 
-        "classification ": {
-        "species ": [],
-        "counts ": {},
-        "behaviors ": [],
-        "optional_tags ": []
+        "classification": {
+            "species": [],
+            "counts": {},
+            "behaviors": [],
+            "optional_tags": []
         },
-        
+
         "metadata": {
             "site": "",
             "subsite": "",
@@ -200,9 +200,9 @@ def get_default_config():
             "species_tags": ["Huillin", "Ave"],
             "secondary_tags": ["Otros", "Personas", "Setup", "Zorro", "Roedor", "Vison", "Perro", "Vacio"],
             "behavior_tags": ["Duerme", "Vocaliza", "Acicala", "Juega", "Corre", "Camina", "Come", "Mojado", "Seco"],
-            "other_tags_list ": [ "Ciervo ",  "Gato ",  "Murcielago ",  "Monito ",  "Jabali ",  "Pudu ",  "Oveja ",  "Vaca ",  "Caballo ",  "Otro "],
-            "optional_tags ": [],
-            "colors ": {
+            "other_tags_list": ["Ciervo", "Gato", "Murcielago", "Monito", "Jabali", "Pudu", "Oveja", "Vaca", "Caballo", "Otro"],
+            "optional_tags": [],
+            "colors": {
                 "species_buttons": ["orange", "green"],
                 "behavior_default": "#f0f0f0",
                 "behavior_active": "yellow"
@@ -406,13 +406,14 @@ def save_tagger_config(json_path, data):
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4, ensure_ascii=False)
 
+
 def apply_tagger_config(tagger_config_data, app_config):
     """
     Aplica los valores de GUI_Tagger y Taxon_Map de tagger_config_data
     sobre app_config en memoria.
     No guarda en disco — el llamador decide cuándo llamar save_config.
     """
-    gui_tagger_keys = ( "species_tags ",  "secondary_tags ",  "behavior_tags ",  "other_tags_list ",  "optional_tags ")
+    gui_tagger_keys = ("species_tags", "secondary_tags", "behavior_tags", "other_tags_list", "optional_tags")
     for key in gui_tagger_keys:
         if key in tagger_config_data.get("GUI_Tagger", {}):
             app_config["GUI_Tagger"][key] = tagger_config_data["GUI_Tagger"][key]

@@ -1,0 +1,76 @@
+{
+    "_metadata": {
+        "name": "CENAC",
+        "version": "1.0",
+        "country_id": "",
+        "linked_region_id": "",
+        "is_scientific": false,
+        "created": "2026-11-17",
+        "last_modified": "2026-11-17 12:45"
+    },
+    "GUI_Tagger": {
+        "species_tags": [
+            "Huillin",
+            "Ave"
+        ],
+        "secondary_tags": [
+            "Puma",
+            "Roedor",
+            "Vacío",
+            "Mon d Monte",
+            "Huiña",
+            "Zorro",
+            "Mulita",
+            "Jabalí",
+            "Perro",
+            "Vison"
+        ],
+        "behavior_tags": [
+            "Camina",
+            "Corre",
+            "Come",
+            "Descansa",
+            "Vocaliza",
+            "Grooming"
+        ],
+        "other_tags_list": [
+            "Otro",
+            "Murciélago"
+        ],
+        "optional_tags": [
+            "Juvenil",
+            "Hembra",
+            "Macho",
+            "Herido",
+            "Seco",
+            "Mojado"
+        ],
+        "colors": {
+            "species_buttons": [
+                "orange",
+                "green"
+            ],
+            "behavior_default": "#f0f0f0",
+            "behavior_active": "yellow"
+        },
+        "labels": {
+            "count": "Cantidad: ",
+            "video_processing": "Procesando video...",
+            "video_prefix": "Video: ",
+            "frame_info": "Frame ",
+            "species_tags": "Tags especie: ",
+            "behavior_tags": "Tags comportamiento: "
+        },
+        "buttons": {
+            "prev_frame": "<< Frame",
+            "next_frame": "Frame >>",
+            "prev_video": "<< Video",
+            "next_video": "Video >>"
+        }
+    },
+    "Taxon_Map": {
+        "Mon d Monte": {
+            "scientificName": "Dromiciops gliroides"
+        }
+    }
+}

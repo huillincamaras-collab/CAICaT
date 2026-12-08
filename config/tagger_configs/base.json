@@ -5,29 +5,37 @@
     "country_id": "argentina",
     "linked_region_id": "base",
     "is_scientific": false,
-    "created": "2026-08-20",
-    "last_modified": "2026-08-20"
+    "created": "2026-11-17",
+    "last_modified": "2026-11-17"
   },
   "GUI_Tagger": {
     "species_tags": [
-      "Felino",
-      "Cérvido"
+      "Huillin",
+      "Ave"
     ],
     "secondary_tags": [
-      "Otro",
+      "Puma",
       "Setup",
       "Vacío",
-      "Mon d Monte"
+      "Mon d Monte",
+      "Huiña",
+      "Zorro",
+      "Mulita",
+      "Jabalí",
+      "Perro",
+      "Vison"
     ],
     "behavior_tags": [
       "Camina",
       "Corre",
       "Come",
-      "Descansa"
+      "Descansa",
+      "Vocaliza",
+      "Grooming"
     ],
     "other_tags_list": [
       "Otro",
-      "Zorro"
+      "Murciélago"
     ],
     "optional_tags": [
       "Juvenil",
@@ -41,9 +49,6 @@
   "Taxon_Map": {
     "Mon d Monte": {
       "scientificName": "Dromiciops gliroides"
-    },
-    "Zorro": {
-      "scientificName": "Lycalopex culpaeus"
     }
   }
 }

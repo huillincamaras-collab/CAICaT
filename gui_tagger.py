@@ -2189,34 +2189,31 @@ class DynamicTagger(tk.Tk):
             return
 
         try:
-            # Cargar y aplicar a app_config en memoria
             tagger_cfg = load_tagger_config(config_path)
             apply_tagger_config(tagger_cfg, self.config_data)
 
-            # Actualizar listas internas del tagger
             gui = self.config_data.get("GUI_Tagger", {})
             self.species_tags = gui.get("species_tags", [])
             self.secondary_tags = gui.get("secondary_tags", [])
             self.behavior_tags = gui.get("behavior_tags", [])
             self.other_tags_list = gui.get("other_tags_list", [])
-            # 🔒 NUEVO: Cargar optional_tags
             self.optional_tags = gui.get("optional_tags", [])
             self.taxon_map = gui.get("taxon_map", {})
 
-            # Persistir historial en config.ini
+            self.active_tagger_config_path = config_path
+            self.active_tagger_config_name = tagger_cfg.get("_metadata", {}).get("name", "")
+
             update_recent_configs(self.config_data, config_path)
 
-            # Refrescar UI y frames
             self._rebuild_tag_buttons()
+            self._scan_and_populate_dropdown()
             self.show_frame()
-            
-            # Feedback visual discreto
+
             self.config_btn.config(fg="#2E7D32")
             self.after(800, lambda: self.config_btn.config(fg="black"))
 
         except Exception as e:
             messagebox.showerror("Error", f"No se pudo cargar la configuración:\n{e}", parent=self)
-
     def open_config_selector(self):
         win = tk.Toplevel(self)
         win.title("Configuraciones del Tagger")

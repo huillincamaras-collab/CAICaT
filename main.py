@@ -212,6 +212,7 @@ class MainApp(tk.Tk):
         self.build_layout()
 
     def build_layout(self):
+        from config_utils import get_recent_configs
         labels = self.config_data.get('Labels', {})
 
         main_frame = tk.Frame(self, bg="#e0e0e0")
@@ -301,6 +302,22 @@ class MainApp(tk.Tk):
         tk.Label(last_frame, text=f"ID Sesión: {last.get('session_id', '')}", font=("Arial", 12), bg="#f8f8f8").pack(anchor="w", padx=10)
         tk.Label(last_frame, text=f"Videos procesados: {last.get('videos_processed', '0')}", font=("Arial", 12), bg="#f8f8f8").pack(anchor="w", padx=10)
         tk.Label(last_frame, text=f"Especies identificadas: {', '.join(last.get('species_identified', []))}", font=("Arial", 12), bg="#f8f8f8").pack(anchor="w", padx=10)
+
+        # Última configuración usada
+        config_frame = tk.Frame(summary_frame, bg="#f8f8f8", relief="groove", bd=2)
+        config_frame.pack(fill="x", padx=5, pady=5)
+        tk.Label(config_frame, text="--- Última configuración ---", font=("Arial", 12, "bold"), bg="#f8f8f8").pack(anchor="w", padx=10, pady=(5, 0))
+        try:
+            recent = get_recent_configs(self.config_data)
+        except Exception as e:
+            print(f"⚠️ No se pudo leer la última configuración: {e}")
+            recent = []
+        if recent:
+            rc = recent[0]
+            tk.Label(config_frame, text=f"Config: {rc.get('name', '')}", font=("Arial", 12), bg="#f8f8f8").pack(anchor="w", padx=10)
+            tk.Label(config_frame, text=f"País / Región: {rc.get('country', '')} / {rc.get('region', '')}", font=("Arial", 12), bg="#f8f8f8").pack(anchor="w", padx=10, pady=(0, 5))
+        else:
+            tk.Label(config_frame, text="Sin configuración utilizada", font=("Arial", 12), bg="#f8f8f8", fg="gray").pack(anchor="w", padx=10, pady=(0, 5))
 
         # --- LOGO FLOTANTE ---
         try:

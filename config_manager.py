@@ -298,24 +298,30 @@ class ConfigManager(tk.Toplevel):
             text_widget.config(state="disabled")
     
     def _apply_config(self):
-        if not self.current_config_data:
+        if not self.current_config_data or not self.current_config_path:
             return messagebox.showwarning("Atención", "Seleccione una configuración primero.", parent=self)
         try:
+            from config_utils import update_recent_configs
             gui = self.current_config_data.get("GUI_Tagger", {})
             self.parent.species_tags = gui.get("species_tags", [])
             self.parent.secondary_tags = gui.get("secondary_tags", [])
             self.parent.behavior_tags = gui.get("behavior_tags", [])
             self.parent.other_tags_list = gui.get("other_tags_list", [])
-            # 🔒 NUEVO: Aplicar optional_tags
             self.parent.optional_tags = gui.get("optional_tags", [])
             self.parent.taxon_map = self.current_config_data.get("Taxon_Map", {})
+            # Registrar como la más reciente
+            update_recent_configs(self.parent.config_data, self.current_config_path)
+            self.parent.active_tagger_config_path = self.current_config_path
+            self.parent.active_tagger_config_name = self.current_config_data.get("_metadata", {}).get("name", "")
             if hasattr(self.parent, "_rebuild_tag_buttons"):
                 self.parent._rebuild_tag_buttons()
+            if hasattr(self.parent, "_scan_and_populate_dropdown"):
+                self.parent._scan_and_populate_dropdown()
             messagebox.showinfo("✅ Éxito", "Configuración aplicada.", parent=self)
             self.destroy()
         except Exception as e:
-            messagebox.showerror("Error", f"No se pudo aplicar:\n{e}", parent=self)
-    
+            messagebox.showerror("Error", f"No se pudo aplicar:\n{e}", parent=self)    
+
     def _open_editor(self):
         if not self.current_country_id or not self.current_region_id:
             return messagebox.showwarning("Atención", "Seleccione País y Región primero.", parent=self)

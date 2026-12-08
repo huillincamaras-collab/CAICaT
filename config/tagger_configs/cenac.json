@@ -1,0 +1,54 @@
+{
+  "_metadata": {
+    "name": "CENAC",
+    "version": "2.0",
+    "country_id": "argentina",
+    "linked_region_id": "base",
+    "is_scientific": false,
+    "created": "2026-11-17",
+    "last_modified": "2026-11-17"
+  },
+  "GUI_Tagger": {
+    "species_tags": [
+      "Huillin",
+      "Ave"
+    ],
+    "secondary_tags": [
+      "Puma",
+      "Setup",
+      "Vacío",
+      "Mon d Monte",
+      "Huiña",
+      "Zorro",
+      "Mulita",
+      "Jabalí",
+      "Perro",
+      "Vison"
+    ],
+    "behavior_tags": [
+      "Camina",
+      "Corre",
+      "Come",
+      "Descansa",
+      "Vocaliza",
+      "Grooming"
+    ],
+    "other_tags_list": [
+      "Otro",
+      "Murciélago"
+    ],
+    "optional_tags": [
+      "Juvenil",
+      "Hembra",
+      "Macho",
+      "Herido",
+      "Seco",
+      "Mojado"
+    ]
+  },
+  "Taxon_Map": {
+    "Mon d Monte": {
+      "scientificName": "Dromiciops gliroides"
+    }
+  }
+}
